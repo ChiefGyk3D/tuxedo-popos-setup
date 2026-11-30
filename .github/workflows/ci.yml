@@ -11,7 +11,7 @@ permissions: {}
 
 jobs:
   security:
-    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/security.yml@0e0cef39590d96f7c10217b969ab413e88d72024 # v1.39.0
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/security.yml@fec44540523f39f3432f216d4f409c447d663d36 # v1.42.0
     # The shared workflow's jobs request these scopes (SARIF upload, the
     # dependency-review comment, OIDC for its optional jobs), and a caller must
     # grant at least what the nested jobs ask for, even for jobs that are off.
@@ -33,7 +33,7 @@ jobs:
   ci:
     if: always()
     needs: [security]
-    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/ci-gate.yml@0e0cef39590d96f7c10217b969ab413e88d72024 # v1.39.0
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/ci-gate.yml@fec44540523f39f3432f216d4f409c447d663d36 # v1.42.0
     permissions: {}
     with:
       needs-json: ${{ toJSON(needs) }}
